@@ -5,7 +5,11 @@ async function gemini_nano_banana_2_1(
 ) {
   const prompt = params.prompt;
   const geminikey = userSettings.geminikey;
-  const model = "gemini-nano-banana-2.1";
+  const model = userSettings.model || "gemini-nano-banana-2.1";
+  const isNanoBananaPro = model === "gemini-3-pro-image";
+  const modelName = isNanoBananaPro
+    ? "Gemini Nano Banana Pro"
+    : "Gemini Nano Banana 2.1";
   const aspectRatio = userSettings.aspectRatio || "auto";
   const imageSize = userSettings.imageSize || "auto";
   const thinkingLevel = userSettings.thinkingLevel || "medium";
@@ -13,6 +17,13 @@ async function gemini_nano_banana_2_1(
   if (!geminikey) {
     throw new Error(
       "No Gemini API key provided. Please enter your Gemini API key in the plugin settings and try again.",
+    );
+  }
+
+  const aspectRatiosWithoutProSupport = ["1:4", "4:1", "1:8", "8:1"];
+  if (isNanoBananaPro && aspectRatiosWithoutProSupport.includes(aspectRatio)) {
+    throw new Error(
+      `${modelName} doesn't support the ${aspectRatio} aspect ratio. Choose another aspect ratio, or switch the model to Gemini Nano Banana 2.1 in the plugin settings.`,
     );
   }
 
@@ -39,7 +50,7 @@ async function gemini_nano_banana_2_1(
   }
 
   if (attachedImages.length > 14) {
-    throw new Error("Gemini Nano Banana 2.1 supports up to 14 reference images.");
+    throw new Error(`${modelName} supports up to 14 reference images.`);
   }
 
   const input = [{ type: "text", text: prompt }];
@@ -56,6 +67,15 @@ async function gemini_nano_banana_2_1(
   if (aspectRatio !== "auto") responseFormat.aspect_ratio = aspectRatio;
   if (imageSize !== "auto") responseFormat.image_size = imageSize;
 
+  const requestBody = {
+    model,
+    input,
+    response_format: responseFormat,
+  };
+  if (!isNanoBananaPro) {
+    requestBody.generation_config = { thinking_level: thinkingLevel };
+  }
+
   const response = await fetch(
     "https://generativelanguage.googleapis.com/v1beta/interactions",
     {
@@ -64,14 +84,7 @@ async function gemini_nano_banana_2_1(
         "Content-Type": "application/json",
         "x-goog-api-key": geminikey,
       },
-      body: JSON.stringify({
-        model,
-        input,
-        response_format: responseFormat,
-        generation_config: {
-          thinking_level: thinkingLevel,
-        },
-      }),
+      body: JSON.stringify(requestBody),
     },
   );
 
@@ -111,14 +124,14 @@ function getOutputImage(data) {
     return data.output_image;
   }
 
+  let lastOutputImage = null;
   for (const step of data.steps || []) {
     if (step.type !== "model_output") continue;
     for (const content of step.content || []) {
-      if (content.type === "image" && content.data) return content;
+      if (content.type === "image" && content.data) lastOutputImage = content;
     }
   }
-
-  return null;
+  return lastOutputImage;
 }
 
 async function loadImageForGemini(url, maxBase64Chars) {

@@ -2,7 +2,7 @@
   "id": "gemini_nano_banana_2_1",
   "uuid": "42dfccf1-ed9f-4c66-8307-b316314cfd74",
   "emoji": "🍌",
-  "title": "Gemini Nano Banana 2.1",
+  "title": "Gemini Nano Banana",
   "createdAt": "2026-10-07T00:00:00.000Z",
   "githubURL": "https://github.com/TypingMind/plugin-gemini-nano-banana-2-1",
   "iconURL": "https://custom.typingmind.com/assets/plugins/gemini-nano-banana.webp",
@@ -29,7 +29,7 @@
         }
       }
     },
-    "description": "Generate a new image, or edit existing image attachments with Gemini Nano Banana 2.1."
+    "description": "Generate a new image, or edit existing image attachments with Gemini Nano Banana."
   },
   "outputType": "cards",
   "userSettings": [
@@ -42,9 +42,18 @@
       "placeholder": "AIza******"
     },
     {
+      "name": "model",
+      "type": "enum",
+      "label": "Model",
+      "values": ["gemini-nano-banana-2.1", "gemini-3-pro-image"],
+      "defaultValue": "gemini-nano-banana-2.1",
+      "description": "Optional, default: \"gemini-nano-banana-2.1\""
+    },
+    {
       "name": "aspectRatio",
       "type": "enum",
       "label": "Aspect ratio",
+      "description": "Optional, default: \"auto\". 1:4, 4:1, 1:8, and 8:1 work with Nano Banana 2.1 only.",
       "values": [
         "auto",
         "1:1",
@@ -69,7 +78,8 @@
       "type": "enum",
       "label": "Image size",
       "values": ["auto", "1K", "2K", "4K"],
-      "defaultValue": "auto"
+      "defaultValue": "auto",
+      "description": "Optional, default: \"auto\""
     },
     {
       "name": "thinkingLevel",
@@ -77,7 +87,7 @@
       "label": "Thinking level",
       "values": ["minimal", "medium", "high"],
       "defaultValue": "medium",
-      "description": "Controls Gemini reasoning effort and latency."
+      "description": "Optional, default: \"medium\". Nano Banana 2.1 only."
     }
   ],
   "authenticationType": "AUTH_TYPE_NONE",
