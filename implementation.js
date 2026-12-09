@@ -5,7 +5,11 @@ async function gemini_nano_banana_2_1(
 ) {
   const prompt = params.prompt;
   const geminikey = userSettings.geminikey;
-  const model = "gemini-nano-banana-2.1";
+  const model = userSettings.model || "gemini-nano-banana-2.1";
+  const isNanoBanana3 = model === "gemini-nano-banana-3";
+  const modelName = isNanoBanana3
+    ? "Gemini Nano Banana 3"
+    : "Gemini Nano Banana 2.1";
   const aspectRatio = userSettings.aspectRatio || "auto";
   const imageSize = userSettings.imageSize || "auto";
   const thinkingLevel = userSettings.thinkingLevel || "medium";
@@ -13,6 +17,12 @@ async function gemini_nano_banana_2_1(
   if (!geminikey) {
     throw new Error(
       "No Gemini API key provided. Please enter your Gemini API key in the plugin settings and try again.",
+    );
+  }
+
+  if (imageSize === "8K" && !isNanoBanana3) {
+    throw new Error(
+      `${modelName} doesn't support 8K images. Choose another image size, or switch the model to Gemini Nano Banana 3 in the plugin settings.`,
     );
   }
 
@@ -39,7 +49,7 @@ async function gemini_nano_banana_2_1(
   }
 
   if (attachedImages.length > 14) {
-    throw new Error("Gemini Nano Banana 2.1 supports up to 14 reference images.");
+    throw new Error(`${modelName} supports up to 14 reference images.`);
   }
 
   const input = [{ type: "text", text: prompt }];

@@ -2,7 +2,7 @@
   "id": "gemini_nano_banana_2_1",
   "uuid": "42dfccf1-ed9f-4c66-8307-b316314cfd74",
   "emoji": "🍌",
-  "title": "Gemini Nano Banana 2.1",
+  "title": "Gemini Nano Banana",
   "createdAt": "2026-10-07T00:00:00.000Z",
   "githubURL": "https://github.com/TypingMind/plugin-gemini-nano-banana-2-1",
   "iconURL": "https://custom.typingmind.com/assets/plugins/gemini-nano-banana.webp",
@@ -29,7 +29,7 @@
         }
       }
     },
-    "description": "Generate a new image, or edit existing image attachments with Gemini Nano Banana 2.1."
+    "description": "Generate a new image, or edit existing image attachments with Gemini Nano Banana."
   },
   "outputType": "cards",
   "userSettings": [
@@ -40,6 +40,14 @@
       "required": true,
       "description": "Get an API key from Google AI Studio.",
       "placeholder": "AIza******"
+    },
+    {
+      "name": "model",
+      "type": "enum",
+      "label": "Model",
+      "values": ["gemini-nano-banana-2.1", "gemini-nano-banana-3"],
+      "defaultValue": "gemini-nano-banana-2.1",
+      "description": "Nano Banana 3 is the newest model and costs the same as Nano Banana 2.1."
     },
     {
       "name": "aspectRatio",
@@ -68,8 +76,9 @@
       "name": "imageSize",
       "type": "enum",
       "label": "Image size",
-      "values": ["auto", "1K", "2K", "4K"],
-      "defaultValue": "auto"
+      "values": ["auto", "1K", "2K", "4K", "8K"],
+      "defaultValue": "auto",
+      "description": "8K works with Nano Banana 3 only and can take several minutes."
     },
     {
       "name": "thinkingLevel",
