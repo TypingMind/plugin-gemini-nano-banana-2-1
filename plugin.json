@@ -47,7 +47,7 @@
       "label": "Model",
       "values": ["gemini-nano-banana-2.1", "gemini-nano-banana-3"],
       "defaultValue": "gemini-nano-banana-2.1",
-      "description": "Nano Banana 3 is the newest model and costs the same as Nano Banana 2.1."
+      "description": "Optional, default: \"gemini-nano-banana-2.1\""
     },
     {
       "name": "aspectRatio",
@@ -70,7 +70,8 @@
         "16:9",
         "21:9"
       ],
-      "defaultValue": "auto"
+      "defaultValue": "auto",
+      "description": "Optional, default: \"auto\""
     },
     {
       "name": "imageSize",
@@ -78,7 +79,7 @@
       "label": "Image size",
       "values": ["auto", "1K", "2K", "4K", "8K"],
       "defaultValue": "auto",
-      "description": "8K works with Nano Banana 3 only and can take several minutes."
+      "description": "Optional, default: \"auto\". 8K works with Nano Banana 3 only."
     },
     {
       "name": "thinkingLevel",
